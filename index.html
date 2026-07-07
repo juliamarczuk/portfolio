@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Julia Marczuk — Product & Service Designer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:          #F7F8F5;
+    --bg-raise:    #FCFDFB;
+    --ink:         #47425A;
+    --ink-soft:    #6C667F;
+    --tint:        #CDC8D6;
+    --tint-deep:   #837D96;
+    --line:        rgba(71,66,90,.26);
+    --line-soft:   rgba(71,66,90,.12);
+    --font: "Hanken Grotesk", -apple-system, "Helvetica Neue", Arial, sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{animation:none!important;transition:none!important}
+  }
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:var(--font);
+    font-size:17px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{background:var(--ink);color:var(--bg)}
+  a{color:inherit}
+
+  .wrap{max-width:1280px;margin:0 auto;padding:0 32px}
+  @media(max-width:640px){.wrap{padding:0 20px}}
+
+  h1,h2,h3{font-weight:600;letter-spacing:-.02em;line-height:1.08}
+
+  /* ---------- nav ---------- */
+  nav{display:flex;align-items:center;justify-content:space-between;padding:26px 0}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:17px;text-decoration:none}
+  .brand .dot{width:13px;height:13px;border-radius:50%;background:var(--ink)}
+  .nav-links{display:flex;gap:28px;list-style:none;font-size:15.5px;font-weight:500}
+  .nav-links a{text-decoration:none;opacity:.85;transition:opacity .15s}
+  .nav-links a:hover,.nav-links a:focus-visible{opacity:1;text-decoration:underline;text-underline-offset:4px}
+  @media(max-width:640px){.nav-links{gap:16px;font-size:13.5px}}
+
+  /* ---------- shared ---------- */
+  .pill{
+    display:inline-block;border:1px solid var(--line);border-radius:999px;
+    padding:4px 14px;font-size:13.5px;font-weight:500;letter-spacing:.02em;color:var(--ink);
+    background:var(--bg-raise);
+  }
+  .eyebrow{font-size:12.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-soft)}
+  .checker{position:absolute;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);pointer-events:none}
+  .checker span{background:var(--ink)}
+  .checker span:nth-child(even){background:transparent}
+  .gridpaper{
+    background-color:var(--bg-raise);
+    background-image:
+      linear-gradient(var(--line-soft) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line-soft) 1px, transparent 1px);
+    background-size:26px 26px;
+  }
+
+  /* ---------- hero ---------- */
+  .hero{margin-top:14px}
+  .hero-box{
+    position:relative;
+    border:1px solid var(--line);
+    padding:56px 60px 60px;
+    overflow:hidden;
+  }
+  @media(max-width:640px){.hero-box{padding:36px 24px 40px}}
+  .hero h1{
+    font-size:clamp(42px, 6.6vw, 88px);
+    margin:22px 0 20px;
+    max-width:16ch;
+  }
+  .hero h1 .accent{color:var(--tint-deep)}
+  .hero h1 .line{display:block;overflow:hidden}
+  .hero h1 .line > span{display:inline-block}
+  .hero p{max-width:62ch;font-size:clamp(16px,1.4vw,19px)}
+  .hero .wave{display:inline-block;transform-origin:70% 80%}
+  .hero-facts{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+  .meta-row{
+    display:flex;justify-content:space-between;gap:16px;
+    padding:18px 2px 0;font-size:15px;color:var(--ink-soft);font-weight:500;
+  }
+
+  /* ---------- sections ---------- */
+  section{padding:96px 0 0}
+  .section-head{margin-bottom:44px}
+  .section-head .head-top{display:flex;align-items:baseline;gap:20px;flex-wrap:wrap}
+  .section-head h2{font-size:clamp(32px,4vw,52px)}
+  .section-head .rule{height:1px;background:var(--line);margin-top:18px;transform-origin:left center}
+
+  /* ---------- profile: practice panel ---------- */
+  .practice{
+    border:1px solid var(--line);
+    display:grid;
+    grid-template-columns:1fr 1.6fr;
+  }
+  @media(max-width:900px){.practice{grid-template-columns:1fr}}
+  .practice-intro{
+    padding:40px 40px 44px;
+    border-right:1px solid var(--line);
+  }
+  @media(max-width:900px){.practice-intro{border-right:none;border-bottom:1px solid var(--line)}}
+  .practice-intro h3{font-size:24px;margin:10px 0 12px}
+  .practice-intro p{font-size:15.5px;color:var(--ink);max-width:36ch}
+  .skill-cloud{
+    padding:40px;
+    display:flex;flex-wrap:wrap;gap:10px;align-content:flex-start;
+  }
+  .skill-cloud .pill{font-size:14px;padding:7px 17px}
+  .skill-cloud .pill.core{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+
+  /* ways of working — glyph table */
+  .wow{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    border:1px solid var(--line);
+    border-top:none;
+  }
+  @media(max-width:900px){.wow{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:560px){.wow{grid-template-columns:1fr}}
+  .wow-cell{
+    padding:30px 32px 34px;
+    border-right:1px solid var(--line-soft);
+    border-bottom:1px solid var(--line-soft);
+    position:relative;
+  }
+  .wow-cell:nth-child(3n){border-right:none}
+  @media(max-width:900px){
+    .wow-cell:nth-child(3n){border-right:1px solid var(--line-soft)}
+    .wow-cell:nth-child(2n){border-right:none}
+  }
+  @media(max-width:560px){.wow-cell{border-right:none!important}}
+  .wow-cell h4{font-size:16.5px;font-weight:600;letter-spacing:-.01em;margin:16px 0 5px}
+  .wow-cell p{font-size:14px;color:var(--ink-soft);max-width:30ch;line-height:1.5}
+  .glyph{width:44px;height:44px;position:relative}
+  .glyph i{position:absolute;display:block}
+  /* 1 · design thinking: two overlapping circles */
+  .g-think i:nth-child(1){width:28px;height:28px;border-radius:50%;background:var(--tint);left:0;top:8px}
+  .g-think i:nth-child(2){width:28px;height:28px;border-radius:50%;border:2px solid var(--ink);left:14px;top:8px}
+  /* 2 · systems: grid of dots */
+  .g-sys i{width:8px;height:8px;border-radius:50%;background:var(--ink)}
+  .g-sys i:nth-child(1){left:2px;top:2px}.g-sys i:nth-child(2){left:18px;top:2px;background:var(--tint)}
+  .g-sys i:nth-child(3){left:34px;top:2px}.g-sys i:nth-child(4){left:2px;top:18px;background:var(--tint)}
+  .g-sys i:nth-child(5){left:18px;top:18px}.g-sys i:nth-child(6){left:34px;top:18px;background:var(--tint)}
+  .g-sys i:nth-child(7){left:2px;top:34px}.g-sys i:nth-child(8){left:18px;top:34px;background:var(--tint)}
+  .g-sys i:nth-child(9){left:34px;top:34px}
+  /* 3 · cross-functional: intersecting bars */
+  .g-cross i:nth-child(1){width:44px;height:10px;background:var(--tint);top:17px;left:0}
+  .g-cross i:nth-child(2){width:10px;height:44px;background:var(--ink);left:17px;top:0}
+  /* 4 · stakeholders: arc + dot */
+  .g-stake i:nth-child(1){width:36px;height:36px;border:2px solid var(--ink);border-radius:50%;border-right-color:transparent;border-bottom-color:transparent;transform:rotate(45deg);left:2px;top:2px}
+  .g-stake i:nth-child(2){width:12px;height:12px;border-radius:50%;background:var(--tint-deep);right:2px;bottom:2px}
+  /* 5 · independent: solid square + outline offset */
+  .g-indep i:nth-child(1){width:24px;height:24px;background:var(--ink);left:0;top:0}
+  .g-indep i:nth-child(2){width:24px;height:24px;border:2px solid var(--tint-deep);left:16px;top:16px}
+  /* 6 · learning: stairs */
+  .g-learn i{background:var(--ink)}
+  .g-learn i:nth-child(1){width:12px;height:12px;left:0;bottom:0;background:var(--tint)}
+  .g-learn i:nth-child(2){width:12px;height:24px;left:16px;bottom:0;background:var(--tint-deep)}
+  .g-learn i:nth-child(3){width:12px;height:36px;left:32px;bottom:0}
+
+  /* tools strip */
+  .tools-strip{
+    display:flex;flex-wrap:wrap;gap:8px;align-items:center;
+    padding:22px 0;margin-top:0;
+    border-bottom:1px solid var(--line);
+  }
+  .tools-strip .eyebrow{margin-right:14px}
+  .tools-strip .pill{font-size:12.5px;padding:3px 12px}
+
+  /* ---------- experience ---------- */
+  .xp-list{border-top:1px solid var(--line)}
+  .xp-row{
+    display:grid;
+    grid-template-columns:230px 1fr;
+    gap:32px;
+    padding:30px 0;
+    border-bottom:1px solid var(--line-soft);
+  }
+  @media(max-width:760px){.xp-row{grid-template-columns:1fr;gap:8px;padding:24px 0}}
+  .xp-when{font-size:13.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft);padding-top:5px}
+  .xp-role{font-size:21px;font-weight:600;letter-spacing:-.01em;margin-bottom:6px}
+  .xp-role .at{color:var(--tint-deep)}
+  .xp-body p{font-size:15.5px;max-width:72ch;color:var(--ink)}
+
+  /* ---------- projects ---------- */
+  .proj-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:44px}
+  @media(max-width:980px){.proj-grid{grid-template-columns:1fr;gap:56px}}
+  .card{position:relative}
+  .thumb{
+    position:relative;aspect-ratio:422/400;background:var(--tint);
+    overflow:hidden;margin-bottom:22px;
+  }
+  .thumb .tag{
+    position:absolute;right:14px;bottom:14px;z-index:3;
+    background:var(--bg-raise);border:1px solid var(--line);border-radius:999px;
+    padding:5px 13px;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
+  }
+  .thumb .checker{top:0;right:0;width:72px;height:72px;z-index:2}
+  .thumb::after{
+    content:"";position:absolute;inset:0;
+    background:linear-gradient(160deg, rgba(71,66,90,.06) 0%, rgba(71,66,90,.28) 100%);
+    z-index:1;transition:background .3s ease;
+  }
+  .card:hover .thumb::after{background:linear-gradient(160deg, rgba(71,66,90,0) 0%, rgba(71,66,90,.16) 100%)}
+  .art{position:absolute;inset:-6% 0 0;height:112%}
+
+  .art-banner{background:repeating-linear-gradient(0deg, var(--tint-deep) 0 44px, transparent 44px 118px), linear-gradient(var(--tint), var(--tint))}
+  .art-personas{background:
+      radial-gradient(circle at 30% 34%, var(--ink) 0 52px, transparent 53px),
+      radial-gradient(circle at 62% 52%, var(--tint-deep) 0 74px, transparent 75px),
+      radial-gradient(circle at 42% 74%, var(--ink-soft) 0 40px, transparent 41px),
+      linear-gradient(var(--tint), var(--tint))}
+  .art-modular{background:
+      linear-gradient(var(--ink-soft) 2px, transparent 2px),
+      linear-gradient(90deg, var(--ink-soft) 2px, transparent 2px),
+      linear-gradient(var(--tint), var(--tint));
+      background-size:70px 70px,70px 70px,auto;background-position:center}
+  .art-sanna{background:
+      radial-gradient(140% 90% at 50% 108%, var(--ink) 0 38%, transparent 39%),
+      radial-gradient(120% 80% at 50% 122%, var(--tint-deep) 0 52%, transparent 53%),
+      linear-gradient(var(--tint), var(--tint))}
+  .art-33a{background:repeating-linear-gradient(45deg, var(--tint-deep) 0 18px, transparent 18px 52px), linear-gradient(var(--tint), var(--tint))}
+  .art-nacar{background:
+      linear-gradient(90deg, transparent 0 18%, var(--ink-soft) 18% 20%, transparent 20% 44%, var(--ink) 44% 46%, transparent 46% 72%, var(--tint-deep) 72% 74%, transparent 74%),
+      radial-gradient(circle at 74% 26%, var(--ink) 0 34px, transparent 35px),
+      linear-gradient(var(--tint), var(--tint))}
+
+  /* photo mode: applied automatically when images/project-N.* exists */
+  .thumb .art.has-photo{
+    background-size:cover;
+    background-position:center;
+    /* grey-purple duotone film to match the palette — delete this
+       filter line if you prefer your photos in full colour */
+    filter:grayscale(1) sepia(.14) hue-rotate(215deg) saturate(.55);
+  }
+
+  .card h3{font-size:25px;margin-bottom:10px}
+  .card .problem{font-size:15.5px;color:var(--ink);max-width:46ch;margin-bottom:10px}
+  .card .problem .lbl{font-weight:700;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft);margin-right:8px}
+  .card p.role{font-size:15.5px;color:var(--ink-soft);max-width:46ch}
+
+  /* ---------- education ---------- */
+  .edu-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:0 60px;border-top:1px solid var(--line)}
+  @media(max-width:860px){.edu-grid{grid-template-columns:1fr}}
+  .edu-item{padding:26px 0;border-bottom:1px solid var(--line-soft)}
+  .edu-item .xp-when{display:block;margin-bottom:6px}
+  .edu-item h3{font-size:19px;margin-bottom:4px}
+  .edu-item .school{font-size:15px;color:var(--ink-soft);font-weight:500;margin-bottom:8px}
+  .edu-item p{font-size:14.5px;max-width:60ch}
+
+  .lang-strip{
+    display:flex;flex-wrap:wrap;gap:10px;align-items:center;
+    margin-top:48px;padding:22px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+  }
+  .lang-strip .eyebrow{margin-right:14px}
+
+  /* ---------- contact ---------- */
+  footer{margin-top:110px}
+  .contact{
+    position:relative;background:var(--ink);color:var(--bg);
+    padding:96px 60px 40px;overflow:hidden;
+  }
+  @media(max-width:640px){.contact{padding:72px 24px 32px}}
+  .contact .checker{top:0;right:0;width:120px;height:120px}
+  .contact .checker span{background:var(--bg)}
+  .contact .checker span:nth-child(even){background:transparent}
+  .contact h2{font-size:clamp(40px,6vw,80px);max-width:15ch;margin-bottom:14px}
+  .contact-sub{font-size:17px;opacity:.85;max-width:52ch}
+  .contact-row{
+    display:flex;flex-wrap:wrap;gap:14px 48px;
+    margin-top:56px;padding-top:22px;
+    border-top:1px solid rgba(247,248,245,.3);
+    font-size:15.5px;font-weight:500;
+  }
+  .contact-row a{text-decoration:none}
+  .contact-row a:hover,.contact-row a:focus-visible{text-decoration:underline;text-underline-offset:4px}
+  .contact-row .spacer{flex:1}
+  @media(max-width:640px){.contact-row .spacer{display:none}}
+
+  a:focus-visible{outline:2px solid currentColor;outline-offset:3px;border-radius:2px}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <nav>
+    <a class="brand" href="#top"><span class="dot"></span>Julia Marczuk</a>
+    <ul class="nav-links">
+      <li><a href="#profile">Profile</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <header class="hero" id="top">
+    <div class="hero-box gridpaper">
+      <span class="pill gs-hero">Product &amp; Service Designer · Copenhagen</span>
+      <h1>
+        <span class="line"><span class="gs-line">Hello! <span class="wave" id="wave">🙋🏻‍♀️</span></span></span>
+        <span class="line"><span class="gs-line">I’m <span class="accent">Julia Marczuk</span>.</span></span>
+      </h1>
+      <p class="gs-hero">Product and service designer with an MSc in Service Systems Design, experienced across health tech, pharma, and design consultancy. I work across the full design process — from early discovery and user research to high-fidelity interfaces — using Design Thinking to turn complex problems into practical, validated solutions.</p>
+      <div class="hero-facts">
+        <span class="pill gs-pill">Health tech &amp; pharma</span>
+        <span class="pill gs-pill">End-to-end design process</span>
+        <span class="pill gs-pill">Cross-functional teams</span>
+        <span class="pill gs-pill">Research → high-fidelity UI</span>
+      </div>
+    </div>
+    <div class="meta-row">
+      <span>Julia Marczuk</span>
+      <span>Copenhagen, Denmark · 2026</span>
+    </div>
+  </header>
+
+  <!-- PROFILE -->
+  <section id="profile">
+    <div class="section-head gs-fade">
+      <div class="head-top">
+        <h2>Professional profile</h2>
+        <span class="eyebrow">Who I am &amp; how I work</span>
+      </div>
+      <div class="rule gs-rule"></div>
+    </div>
+
+    <!-- Design & research: pill cloud -->
+    <div class="practice gridpaper gs-fade">
+      <div class="practice-intro">
+        <span class="eyebrow">01 — Practice</span>
+        <h3>Design &amp; research</h3>
+        <p>The full toolkit — from framing the right problem to shipping the validated answer. Core strengths in dark.</p>
+      </div>
+      <div class="skill-cloud">
+        <span class="pill core gs-pill">User research</span>
+        <span class="pill core gs-pill">Service design</span>
+        <span class="pill gs-pill">Usability testing</span>
+        <span class="pill gs-pill">User-centred design</span>
+        <span class="pill core gs-pill">Journey mapping</span>
+        <span class="pill gs-pill">Service blueprinting</span>
+        <span class="pill core gs-pill">Persona development</span>
+        <span class="pill gs-pill">Stakeholder mapping</span>
+        <span class="pill gs-pill">Information architecture</span>
+        <span class="pill gs-pill">Design systems</span>
+        <span class="pill core gs-pill">Workshop facilitation</span>
+        <span class="pill gs-pill">Co-creation</span>
+        <span class="pill gs-pill">Insight synthesis</span>
+        <span class="pill gs-pill">Problem framing</span>
+      </div>
+    </div>
+
+    <!-- Ways of working: glyph table -->
+    <div class="wow">
+      <div class="wow-cell gs-cell">
+        <div class="glyph g-think"><i></i><i></i></div>
+        <h4>Design Thinking</h4>
+        <p>Divergence and convergence — explore wide, decide with evidence.</p>
+      </div>
+      <div class="wow-cell gs-cell">
+        <div class="glyph g-sys"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <h4>Systems Thinking</h4>
+        <p>Every touchpoint belongs to a bigger service ecosystem.</p>
+      </div>
+      <div class="wow-cell gs-cell">
+        <div class="glyph g-cross"><i></i><i></i></div>
+        <h4>Cross-functional collaboration</h4>
+        <p>Working in the intersection of product, engineering, and business.</p>
+      </div>
+      <div class="wow-cell gs-cell">
+        <div class="glyph g-stake"><i></i><i></i></div>
+        <h4>Stakeholder management</h4>
+        <p>Bringing clients and teams into the process, not just the outcome.</p>
+      </div>
+      <div class="wow-cell gs-cell">
+        <div class="glyph g-indep"><i></i><i></i></div>
+        <h4>Independent delivery</h4>
+        <p>Owning work from open question to presented recommendation.</p>
+      </div>
+      <div class="wow-cell gs-cell">
+        <div class="glyph g-learn"><i></i><i></i><i></i></div>
+        <h4>Learning by doing</h4>
+        <p>New tools, new domains, new methods — hands-on, every time.</p>
+      </div>
+    </div>
+
+    <div class="tools-strip gs-fade">
+      <span class="eyebrow">Tools</span>
+      <span class="pill">Figma</span><span class="pill">Miro</span><span class="pill">Adobe CC</span>
+      <span class="pill">Dovetail</span><span class="pill">Claude (Anthropic)</span><span class="pill">Figma AI</span>
+      <span class="pill">Atlassian</span><span class="pill">Sitecore</span><span class="pill">Salesforce Marketing Cloud</span>
+      <span class="pill">Veeva Vault / PromoMats</span><span class="pill">Microsoft &amp; Google Suite</span>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience">
+    <div class="section-head gs-fade">
+      <div class="head-top">
+        <h2>Experience</h2>
+        <span class="eyebrow">2018 — present</span>
+      </div>
+      <div class="rule gs-rule"></div>
+    </div>
+    <div class="xp-list">
+      <div class="xp-row gs-fade">
+        <div class="xp-when">May 2024 — present<br>Copenhagen</div>
+        <div class="xp-body">
+          <div class="xp-role">Product Designer <span class="at">· Anthill</span></div>
+          <p>Responsible for UX quality and interaction design across Anthill’s life sciences product suite — Activator, Arcane AI, and Amplify. Leading discovery and problem framing, defining user flows and high-fidelity interfaces with UX acceptance criteria, validating usability before release, and contributing to the design system. Advocating for embedding UX earlier in initiative planning.</p>
+        </div>
+      </div>
+      <div class="xp-row gs-fade">
+        <div class="xp-when">Sep 2023 — Sep 2025<br>Copenhagen</div>
+        <div class="xp-body">
+          <div class="xp-role">Design Research Affiliate <span class="at">· Service Design Lab, Aalborg University</span></div>
+          <p>Research into reflective and introspective practices in service design — how designer self-awareness contributes to more ethical and responsible design outcomes.</p>
+        </div>
+      </div>
+      <div class="xp-row gs-fade">
+        <div class="xp-when">Oct — Dec 2023<br>Copenhagen · Freelance</div>
+        <div class="xp-body">
+          <div class="xp-role">UX Researcher <span class="at">· 33A AI</span></div>
+          <p>Patient research and experience design in an AI and healthcare context — interviews with patients, thematic analysis, and user journeys that became design sprint materials for medical students.</p>
+        </div>
+      </div>
+      <div class="xp-row gs-fade">
+        <div class="xp-when">Dec 2020 — Oct 2023<br>Copenhagen</div>
+        <div class="xp-body">
+          <div class="xp-role">Digital Engagement Assistant <span class="at">· LEO Pharma</span></div>
+          <p>Rollout and continuous improvement of digital engagement solutions for healthcare professionals across global pharma affiliates — microsites in Sitecore, email campaigns in Salesforce Marketing Cloud, localisation of e-detailers in Anthill Activator and Veeva Vault, and UX optimisation across channels.</p>
+        </div>
+      </div>
+      <div class="xp-row gs-fade">
+        <div class="xp-when">Aug — Dec 2022<br>Barcelona · Project</div>
+        <div class="xp-body">
+          <div class="xp-role">CX/UX &amp; Service Designer <span class="at">· NACAR Design</span></div>
+          <p>Service design projects for international clients in transportation and food with a Barcelona-based consultancy — full research-to-artefact process, workshop facilitation, and synthesis into blueprints, journey maps, personas, and client-facing reports.</p>
+        </div>
+      </div>
+      <div class="xp-row gs-fade">
+        <div class="xp-when">May 2018 — Dec 2020<br>Copenhagen</div>
+        <div class="xp-body">
+          <div class="xp-role">Communication Designer &amp; Executive Assistant <span class="at">· ICC Theatre</span></div>
+          <p>Communication strategy, visual identity rollout, and stakeholder management for an internationally active arts organisation — including organising the Improv Comedy Festival for ~500 international participants in 2018 and 2019.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <div class="section-head gs-fade">
+      <div class="head-top">
+        <h2>Selected projects</h2>
+        <span class="eyebrow">Current work at Anthill &amp; beyond</span>
+      </div>
+      <div class="rule gs-rule"></div>
+    </div>
+    <div class="proj-grid">
+      <article class="card gs-card">
+        <div class="thumb">
+          <div class="art art-banner" role="img" aria-label="Abstract banner-channel composition"></div>
+          <div class="checker" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+          <span class="tag">Service Design · Anthill</span>
+        </div>
+        <h3>Activator — Banner Channel</h3>
+        <p class="problem"><span class="lbl">Problem</span>Pharma teams had no dedicated way to reach healthcare professionals through banner communications inside their existing content workflow.</p>
+        <p class="role">Co-created a new communication channel in Anthill Activator — research, ideation, prototype design, and close collaboration with the development team through delivery.</p>
+      </article>
+
+      <article class="card gs-card">
+        <div class="thumb">
+          <div class="art art-personas" role="img" aria-label="Abstract persona-map composition"></div>
+          <span class="tag">UX Research · Anthill</span>
+        </div>
+        <h3>Anthill Cloud — Personas</h3>
+        <p class="problem"><span class="lbl">Problem</span>Teams across the Anthill Cloud ecosystem lacked a shared, evidence-based picture of who their users are and how needs differ across products.</p>
+        <p class="role">Developed a persona overview for the entire ecosystem — research, data synthesis, a full report, an ecosystem map, and recommendations to align teams around user needs.</p>
+      </article>
+
+      <article class="card gs-card">
+        <div class="thumb">
+          <div class="art art-modular" role="img" aria-label="Abstract modular-grid composition"></div>
+          <div class="checker" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+          <span class="tag">Service Design · Anthill</span>
+        </div>
+        <h3>Activator — Modular Content</h3>
+        <p class="problem"><span class="lbl">Problem</span>Building content variations was slow and manual, making it hard to reuse approved material efficiently across channels and markets.</p>
+        <p class="role">Co-created a tool for constructing modular content in Anthill Activator — research, ideation, prototype design, and collaboration with developers on feasibility.</p>
+      </article>
+
+      <article class="card gs-card">
+        <div class="thumb">
+          <div class="art art-sanna" role="img" aria-label="Abstract landscape composition"></div>
+          <span class="tag">Digital Design</span>
+        </div>
+        <h3>Dwór Sanna</h3>
+        <p class="problem"><span class="lbl">Problem</span>The hotel and restaurant’s digital presence didn’t reflect the character of the place — it needed a coherent visual direction and a scalable foundation.</p>
+        <p class="role">Designed the website, design system, and new visual direction — a responsive Figma prototype with information architecture and interactive components.</p>
+      </article>
+
+      <article class="card gs-card">
+        <div class="thumb">
+          <div class="art art-33a" role="img" aria-label="Abstract diagonal-stripe composition"></div>
+          <span class="tag">UX Research · 33A AI</span>
+        </div>
+        <h3>Patient research with 33A</h3>
+        <p class="problem"><span class="lbl">Problem</span>Future doctors rarely see how patient data actually flows through digital systems — or what AI in healthcare means for the people behind the data.</p>
+        <p class="role">Conducted patient interviews, analysed findings into key themes and pain points, and turned them into user journeys used as design sprint materials for medical students.</p>
+      </article>
+
+      <article class="card gs-card">
+        <div class="thumb">
+          <div class="art art-nacar" role="img" aria-label="Abstract journey-line composition"></div>
+          <div class="checker" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+          <span class="tag">Service Design · NACAR</span>
+        </div>
+        <h3>NACAR — Check-in experience</h3>
+        <p class="problem"><span class="lbl">Problem</span>Travelers faced a fragmented check-in journey with disconnected touchpoints, creating friction at the very start of the trip.</p>
+        <p class="role">Mapped the user journey and touchpoints, and identified areas for optimization to create a more cohesive, seamless check-in experience.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- EDUCATION -->
+  <section id="education">
+    <div class="section-head gs-fade">
+      <div class="head-top">
+        <h2>Education &amp; certificates</h2>
+      </div>
+      <div class="rule gs-rule"></div>
+    </div>
+    <div class="edu-grid">
+      <div class="edu-item gs-fade">
+        <span class="xp-when">2021 — 2023 · Copenhagen</span>
+        <h3>MSc, Service Systems Design</h3>
+        <div class="school">Aalborg University</div>
+        <p>Planning and organising people, infrastructure, and communication within services — user needs, participation, and human-centred support of service organisations.</p>
+      </div>
+      <div class="edu-item gs-fade">
+        <span class="xp-when">2019 — 2021 · Copenhagen</span>
+        <h3>BA, Communication Design &amp; Media</h3>
+        <div class="school">Erhvervsakademi København</div>
+        <p>Market-oriented visual, written, and digital communication with a holistic approach to design and process across contemporary media.</p>
+      </div>
+      <div class="edu-item gs-fade">
+        <span class="xp-when">2017 — 2019 · Copenhagen</span>
+        <h3>AP Degree, Service, Hospitality &amp; Tourism Management</h3>
+        <div class="school">Copenhagen Business Academy</div>
+        <p>Development, planning, and delivery of services at national and international level — entrepreneurship, cross-cultural communication, service management.</p>
+      </div>
+      <div class="edu-item gs-fade">
+        <span class="xp-when">Nov 2024 — Feb 2025 · Online</span>
+        <h3>Digital Designer certificate</h3>
+        <div class="school">Design Practice PL</div>
+        <p>30-hour course with 12 hours of mentor consultation. Final project: a responsive Figma prototype with a design system, information architecture, and interactive components.</p>
+      </div>
+    </div>
+
+    <div class="lang-strip gs-fade">
+      <span class="eyebrow">Languages</span>
+      <span class="pill">Polish — native</span>
+      <span class="pill">English — full professional</span>
+      <span class="pill">Spanish — basic</span>
+      <span class="pill">Danish — elementary</span>
+    </div>
+  </section>
+</div>
+
+<!-- CONTACT -->
+<footer id="contact">
+  <div class="wrap">
+    <div class="contact">
+      <div class="checker" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+      <h2 class="gs-fade">Let’s stay in touch 🙋🏻‍♀️</h2>
+      <p class="contact-sub gs-fade">Open to conversations about product design, service design, and healthcare experiences.</p>
+      <div class="contact-row">
+        <span>Julia Marczuk</span>
+        <a href="tel:+4591868670">+45 91 86 86 70</a>
+        <a href="mailto:julia.podobas@gmail.com">julia.podobas@gmail.com</a>
+        <span class="spacer"></span>
+        <span>Copenhagen, Denmark</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ---- Automatic project images ----
+   Upload photos to the images/ folder named project-1.jpg ... project-6.jpg
+   (also accepts .jpeg, .png, .webp). Cards are numbered in page order:
+   1 Banner Channel · 2 Personas · 3 Modular Content · 4 Dwór Sanna · 5 33A · 6 NACAR.
+   If a file is missing, the abstract placeholder stays. No code edits needed. */
+(function(){
+  const arts = document.querySelectorAll('.proj-grid .card .thumb .art');
+  const exts = ['jpg','jpeg','png','webp'];
+  arts.forEach(function(art, i){
+    const n = i + 1;
+    (function tryExt(k){
+      if (k >= exts.length) return;               // nothing found → keep placeholder
+      const src = 'images/project-' + n + '.' + exts[k];
+      const img = new Image();
+      img.onload = function(){
+        art.style.backgroundImage = 'url("' + src + '")';
+        art.classList.add('has-photo');
+      };
+      img.onerror = function(){ tryExt(k + 1); };
+      img.src = src;
+    })(0);
+  });
+})();
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+(function(){
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduced || typeof gsap === 'undefined') return;
+
+  gsap.registerPlugin(ScrollTrigger);
+  gsap.defaults({ease:'power3.out'});
+
+  /* ---- Hero: orchestrated entrance ---- */
+  const tl = gsap.timeline();
+  tl.from('.hero-box', {clipPath:'inset(0 0 100% 0)', duration:.9, ease:'power4.inOut'})
+    .from('.gs-line', {yPercent:110, duration:.85, stagger:.12}, '-=.35')
+    .from('.hero .gs-hero', {y:22, opacity:0, duration:.7, stagger:.1}, '-=.5')
+    .from('.hero-facts .gs-pill', {y:14, opacity:0, scale:.92, duration:.5, stagger:.06}, '-=.45')
+    .from('.meta-row', {opacity:0, duration:.6}, '-=.3')
+    .to('#wave', {rotate:14, duration:.3, ease:'sine.inOut', yoyo:true, repeat:5, transformOrigin:'70% 80%'}, '-=.2');
+
+  /* ---- Section heads: fade + rule draw ---- */
+  gsap.utils.toArray('.section-head').forEach(function(head){
+    const rule = head.querySelector('.gs-rule');
+    const st = {trigger:head, start:'top 86%', once:true};
+    gsap.from(head.querySelector('.head-top'), {y:22, opacity:0, duration:.7, scrollTrigger:st});
+    if (rule) gsap.from(rule, {scaleX:0, duration:.9, ease:'power2.inOut', delay:.15, scrollTrigger:st});
+  });
+
+  /* ---- Generic fades ---- */
+  gsap.utils.toArray('.gs-fade').forEach(function(el){
+    if (el.closest('.section-head')) return;
+    gsap.from(el, {y:24, opacity:0, duration:.7,
+      scrollTrigger:{trigger:el, start:'top 88%', once:true}});
+  });
+
+  /* ---- Skill cloud: pills pop in ---- */
+  const cloud = document.querySelector('.skill-cloud');
+  if (cloud){
+    gsap.from(cloud.querySelectorAll('.gs-pill'), {
+      y:14, opacity:0, scale:.9, duration:.45, ease:'back.out(1.6)', stagger:{each:.035, from:'random'},
+      scrollTrigger:{trigger:cloud, start:'top 85%', once:true}
+    });
+  }
+
+  /* ---- Ways of working: cells + glyph assembly ---- */
+  const wow = document.querySelector('.wow');
+  if (wow){
+    gsap.from(wow.querySelectorAll('.gs-cell'), {
+      y:26, opacity:0, duration:.6, stagger:.08,
+      scrollTrigger:{trigger:wow, start:'top 82%', once:true}
+    });
+    gsap.from(wow.querySelectorAll('.glyph i'), {
+      scale:0, opacity:0, duration:.5, ease:'back.out(2)', stagger:.04, delay:.25,
+      transformOrigin:'center',
+      scrollTrigger:{trigger:wow, start:'top 82%', once:true}
+    });
+  }
+
+  /* ---- Project cards: reveal + image unmask ---- */
+  gsap.utils.toArray('.proj-grid').forEach(function(grid){
+    const cards = grid.querySelectorAll('.gs-card');
+    gsap.from(cards, {y:36, opacity:0, duration:.75, stagger:.12,
+      scrollTrigger:{trigger:grid, start:'top 84%', once:true}});
+    cards.forEach(function(card){
+      const art = card.querySelector('.art');
+      gsap.from(art, {scale:1.12, duration:1.1, ease:'power2.out',
+        scrollTrigger:{trigger:card, start:'top 84%', once:true}});
+    });
+  });
+
+  /* ---- Thumbnail parallax ---- */
+  gsap.utils.toArray('.thumb .art').forEach(function(art){
+    gsap.fromTo(art, {yPercent:-5}, {yPercent:5, ease:'none',
+      scrollTrigger:{trigger:art.closest('.thumb'), start:'top bottom', end:'bottom top', scrub:true}});
+  });
+
+  /* ---- Contact: checkerboard flicker in ---- */
+  const contact = document.querySelector('.contact');
+  if (contact){
+    gsap.from(contact.querySelectorAll('.checker span'), {
+      opacity:0, duration:.4, stagger:{each:.07, from:'random'},
+      scrollTrigger:{trigger:contact, start:'top 75%', once:true}
+    });
+    gsap.from(contact.querySelector('.contact-row'), {y:18, opacity:0, duration:.7, delay:.2,
+      scrollTrigger:{trigger:contact, start:'top 70%', once:true}});
+  }
+})();
+</script>
+</body>
+</html>
